@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+env/
+.env
+
+# SQLite database (runtime data — not committed)
+data/submissions.db
+data/submissions.db-shm
+data/submissions.db-wal
+
+# Admin mapping (may contain real client data)
+data/admin_mapping.csv
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace

@@ -1,0 +1,26 @@
+client_id,client_name,industry,csm_owner,contract_value,contract_start,contract_end,auto_renewal,headcount_change_pct
+C001,Crestline Bank,Banking,Maria Lopez,185000,2023-04-01,2026-09-30,yes,5
+C002,Nortek Capital,Banking,Maria Lopez,78000,2022-01-15,2025-05-31,no,-20
+C003,Volterra Energy,Energy,Jose Reyes,162000,2023-07-01,2026-12-31,yes,8
+C004,Redstone Power,Energy,Jose Reyes,54000,2021-03-01,2025-06-15,no,-30
+C005,Pacific Telecom,Telecom,Carlos Diaz,220000,2024-01-01,2027-01-15,yes,12
+C006,NovaTech Solutions,Technology,Carlos Diaz,95000,2023-06-01,2026-06-30,no,0
+C007,Summit Healthcare,Healthcare,Sofia Navarro,145000,2023-09-01,2026-09-30,yes,3
+C008,Atlas BPO,Technology,Sofia Navarro,40000,2021-08-01,2025-06-30,no,-25
+C009,BlueSky Airlines,Transport,Diego Herrera,68000,2023-11-01,2026-11-30,yes,2
+C010,Meridian Finance,Banking,Diego Herrera,112000,2023-05-01,2026-05-31,no,-5
+C011,Cascade Logistics,Transport,Maria Lopez,87000,2024-02-01,2027-02-28,yes,10
+C012,Apex Insurance,Banking,Jose Reyes,135000,2022-10-01,2026-04-30,no,-8
+C013,Frontier Energy,Energy,Carlos Diaz,75000,2023-03-01,2026-09-30,yes,5
+C014,PrecisionMed,Healthcare,Sofia Navarro,195000,2024-03-01,2027-03-31,yes,15
+C015,Harbor Telecom,Telecom,Diego Herrera,58000,2023-08-01,2026-08-31,no,-12
+C016,Ironstone Corp,Technology,Maria Lopez,42000,2022-05-01,2025-07-31,no,-18
+C017,SolarPath Energy,Energy,Jose Reyes,168000,2024-04-01,2027-04-30,yes,20
+C018,NexGen Telecom,Telecom,Carlos Diaz,115000,2023-10-01,2026-10-31,yes,7
+C019,Clearwater Health,Healthcare,Sofia Navarro,72000,2023-02-01,2026-05-31,no,-10
+C020,PeakTech Systems,Technology,Diego Herrera,99000,2024-05-01,2027-05-31,yes,25
+C021,Cornerstone Bank,Banking,Maria Lopez,143000,2023-11-01,2026-11-30,yes,8
+C022,Delta Industrial,Technology,Jose Reyes,61000,2022-07-01,2025-08-31,no,-22
+C023,Coastal Insurance,Banking,Carlos Diaz,88000,2024-06-01,2027-06-30,yes,12
+C024,Synergy Telecom,Telecom,Sofia Navarro,175000,2023-12-01,2026-12-31,yes,5
+C025,Vertex Healthcare,Healthcare,Diego Herrera,51000,2022-09-01,2025-09-30,no,-15

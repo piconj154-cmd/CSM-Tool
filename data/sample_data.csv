@@ -1,0 +1,26 @@
+client_id,client_name,industry,csm_owner,contract_value,contract_start,contract_end,auto_renewal,last_qbr_date,exec_support,headcount_change_pct,support_sentiment,invoices_overdue,utilization_pct,engagement_level,open_tickets,escalations_last_90d,nps_score,onboarding_complete,ai_discussion,notes
+C001,Crestline Bank,Banking,Maria Lopez,185000,2023-04-01,2026-09-30,yes,2026-02-15,strong,5,positive,0,92,high,1,0,9,yes,exploring,Pilot going well — schedule expansion review in Q3
+C002,Nortek Capital,Banking,Maria Lopez,78000,2022-01-15,2025-05-31,no,2025-03-10,weak,-20,negative,2,12,low,6,3,2,no,no,Multiple missed QBRs. Exec contact left company.
+C003,Volterra Energy,Energy,Jose Reyes,162000,2023-07-01,2026-12-31,yes,2026-01-20,strong,8,positive,0,88,high,0,0,9,yes,exploring,Interested in expanding to second region
+C004,Redstone Power,Energy,Jose Reyes,54000,2021-03-01,2025-06-15,no,2025-01-05,weak,-30,negative,3,15,low,7,4,1,yes,no,Contract likely non-renewal. Escalate to manager.
+C005,Pacific Telecom,Telecom,Carlos Diaz,220000,2024-01-01,2027-01-15,yes,2026-03-01,strong,12,positive,0,95,high,0,0,10,yes,yes,Deploying AI chatbots — assess impact on agent headcount
+C006,NovaTech Solutions,Technology,Carlos Diaz,95000,2023-06-01,2026-06-30,no,2025-12-10,medium,0,neutral,1,60,low,2,1,7,yes,exploring,Engagement dropped last quarter — needs attention
+C007,Summit Healthcare,Healthcare,Sofia Navarro,145000,2023-09-01,2026-09-30,yes,2026-02-28,strong,3,positive,0,85,medium,1,0,8,yes,exploring,Happy with service — upsell opportunity identified
+C008,Atlas BPO,Technology,Sofia Navarro,40000,2021-08-01,2025-06-30,no,2024-12-15,weak,-25,negative,3,8,low,8,4,1,no,no,At risk. Low utilization and exec sponsor disengaged.
+C009,BlueSky Airlines,Transport,Diego Herrera,68000,2023-11-01,2026-11-30,yes,2026-01-05,medium,2,neutral,0,73,medium,2,0,7,yes,no,Stable account — maintain cadence
+C010,Meridian Finance,Banking,Diego Herrera,112000,2023-05-01,2026-05-31,no,2025-11-20,medium,-5,neutral,1,55,low,3,1,6,yes,exploring,Considering AI for back-office — flag headcount risk
+C011,Cascade Logistics,Transport,Maria Lopez,87000,2024-02-01,2027-02-28,yes,2026-03-10,strong,10,positive,0,90,medium,1,0,9,yes,exploring,Strong relationship — expansion likely in H2
+C012,Apex Insurance,Banking,Jose Reyes,135000,2022-10-01,2026-04-30,no,2025-10-15,weak,-8,neutral,2,40,low,3,2,5,yes,no,Renewal at risk — schedule exec call before April
+C013,Frontier Energy,Energy,Carlos Diaz,75000,2023-03-01,2026-09-30,yes,2026-01-30,strong,5,positive,0,78,medium,1,0,8,yes,exploring,Solid account — minor engagement dip in Feb
+C014,PrecisionMed,Healthcare,Sofia Navarro,195000,2024-03-01,2027-03-31,yes,2026-03-05,strong,15,positive,0,96,high,0,0,10,yes,yes,Rolling out AI diagnostics — monitor agent demand closely
+C015,Harbor Telecom,Telecom,Diego Herrera,58000,2023-08-01,2026-08-31,no,2025-09-01,weak,-12,negative,2,30,low,4,2,4,yes,no,Disengaged. Multiple tickets unresolved.
+C016,Ironstone Corp,Technology,Maria Lopez,42000,2022-05-01,2025-07-31,no,2024-11-15,weak,-18,negative,3,18,low,5,3,2,no,no,Likely churned already — confirm status with sales
+C017,SolarPath Energy,Energy,Jose Reyes,168000,2024-04-01,2027-04-30,yes,2026-02-20,strong,20,positive,0,91,high,0,0,9,yes,exploring,High growth client — best expansion candidate in portfolio
+C018,NexGen Telecom,Telecom,Carlos Diaz,115000,2023-10-01,2026-10-31,yes,2026-01-15,strong,7,positive,0,83,medium,1,0,8,yes,exploring,Renewal on track — confirm in Q3 business review
+C019,Clearwater Health,Healthcare,Sofia Navarro,72000,2023-02-01,2026-05-31,no,2025-08-20,medium,-10,neutral,1,48,low,3,1,5,yes,no,Renewal in 75 days — needs proactive outreach now
+C020,PeakTech Systems,Technology,Diego Herrera,99000,2024-05-01,2027-05-31,yes,2026-03-12,strong,25,positive,0,94,medium,0,0,10,yes,yes,Automating customer support with AI — review headcount plan
+C021,Cornerstone Bank,Banking,Maria Lopez,143000,2023-11-01,2026-11-30,yes,2026-02-10,strong,8,positive,0,87,medium,1,0,9,yes,exploring,Strong exec relationship — offer multi-year discount
+C022,Delta Industrial,Technology,Jose Reyes,61000,2022-07-01,2025-08-31,no,2025-02-15,weak,-22,negative,2,22,low,6,2,3,no,no,Contract expired — recovery or churn decision needed
+C023,Coastal Insurance,Banking,Carlos Diaz,88000,2024-06-01,2027-06-30,yes,2026-03-08,strong,12,positive,0,82,medium,0,0,8,yes,exploring,New logo — excellent health so far
+C024,Synergy Telecom,Telecom,Sofia Navarro,175000,2023-12-01,2026-12-31,yes,2026-02-25,strong,5,positive,0,89,medium,1,0,9,yes,exploring,Mid-size expansion opportunity in Q4
+C025,Vertex Healthcare,Healthcare,Diego Herrera,51000,2022-09-01,2025-09-30,no,2025-05-10,weak,-15,negative,2,25,low,5,2,4,yes,no,Contract expired — low chance of recovery
