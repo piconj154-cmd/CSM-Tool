@@ -1,13 +1,4 @@
-"""
-src/utils.py — Formatting, Colors, and UI Helpers
-===================================================
-WHAT CHANGED:
-  - HEALTH_COLORS / RISK_COLORS unchanged
-  - Added AI_DISCUSSION_LABELS for human-readable AI risk display
-  - Added ENGAGEMENT_LABELS, EXEC_SUPPORT_LABELS for clean table display
-  - recommended_actions() unchanged
-  - New: ai_risk_note() — contextual warning text for AI-discussing clients
-"""
+"""Formatting helpers, color maps, field labels, and UI utilities."""
 
 import io
 import pandas as pd

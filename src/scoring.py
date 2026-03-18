@@ -1,49 +1,13 @@
 """
-src/scoring.py — Scoring Engine
-================================
-WHAT CHANGED from the original version:
-  - "Usage" (monthly_usage_pct) renamed to "Utilization" (utilization_pct)
-    Definition: how much of the hired agent headcount is actively being used.
+Health and renewal risk scoring engine for BPO/staffing accounts.
 
-  - "Engagement" no longer uses days_since_last_contact (a number).
-    Now uses engagement_level (high / medium / low) — filled in by the CSM.
+Each scorer returns 0–100 (100 = best). Composite scores are weighted sums.
 
-  - dim_ai (AI product interest) removed from health score.
-    Replaced by dim_exec_support (executive support level: strong/medium/weak).
+Health weights:   Utilization 25% · Engagement 25% · Support 20% · NPS 15% · Exec 10% · Onboarding 5%
+Renewal weights:  Window 20% · Headcount 15% · Exec 15% · AI Risk 15% · Sentiment 10% · Auto-Renew 10% · Invoices 10% · QBR 5%
 
-  - sig_ai_risk added to renewal risk scoring.
-    Logic: if a client is discussing AI implementation in their operations
-    (e.g. chatbots, automation), they may reduce hired headcount → churn risk.
-    yes → very high risk (score 10) | exploring → moderate (40) | no → safe (100)
-
-  - Renewal weights redistributed across 8 signals (was 7).
-
-HEALTH SCORE WEIGHTS (must sum to 100):
-  dim_utilization  25%   — are agents being fully utilised?
-  dim_engagement   25%   — how engaged is the client relationship?
-  dim_support      20%   — ticket and escalation load
-  dim_nps          15%   — net promoter score
-  dim_onboarding    5%   — has onboarding been completed?
-  dim_exec_support 10%   — strength of executive sponsor engagement
-
-RENEWAL RISK WEIGHTS (must sum to 100):
-  sig_window        20%  — days until contract end
-  sig_headcount     15%  — org headcount growth/contraction
-  sig_exec          15%  — executive sponsor strength
-  sig_ai_risk       15%  — AI implementation discussion (churn signal)
-  sig_sentiment     10%  — support interaction tone
-  sig_auto_renewal  10%  — contract auto-renews?
-  sig_invoices      10%  — overdue invoice count
-  sig_qbr            5%  — recency of last QBR
-
-SCORE CONVENTIONS:
-  - Every individual scorer returns 0–100.
-  - 100 always means "perfect / lowest risk".
-  - 0 always means "worst case / highest risk".
-  - The composite score is a weighted sum: score = Σ (dimension × weight/100).
-  - Label thresholds:
-      Health:  Green ≥ 75 | Yellow 50–74 | Red < 50
-      Renewal: Low ≥ 67   | Medium 34–66 | High < 34
+Labels — Health:  Green ≥ 75 | Yellow 50–74 | Red < 50
+         Renewal: Low ≥ 67   | Medium 34–66 | High < 34
 """
 
 from datetime import date, datetime

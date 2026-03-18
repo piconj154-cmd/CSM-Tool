@@ -1,28 +1,9 @@
 """
-src/data_processing.py — Data Pipeline
-========================================
-WHAT CHANGED:
-  - Required columns updated to match new field names
-    (utilization_pct, engagement_level, exec_support, ai_discussion)
-  - New functions for the two-source data flow:
-      merge_admin_with_submissions() — joins admin mapping + CSM form data
-      fill_missing_csm_data()        — safe defaults when CSM hasn't submitted yet
-      prepare_data()                 — full pipeline for live (admin + DB) mode
-  - get_dashboard_data() determines which mode to use (live vs demo)
+Data pipeline: loads, merges, and enriches CSM and admin data for the dashboard.
 
-DATA SOURCES:
-  Demo mode  → data/sample_data.csv (all columns pre-filled, no DB needed)
-  Live mode  → data/admin_mapping.csv  +  data/submissions.db
-               Admin file has contract/org data.
-               DB has CSM-submitted operational metrics.
-               They are joined on client_name before enrichment.
-
-ENRICHMENT PIPELINE (enrich_all):
-  Raw DataFrame
-    → enrich_with_health_scores()   adds dim_* columns + health_score + health_label
-    → enrich_with_renewal_scores()  adds sig_* columns + renewal_score + renewal_risk_label
-    → days_to_renewal column added
-  Result: ~33-column DataFrame ready for the dashboard.
+Demo mode: reads sample_data.csv directly.
+Live mode: joins admin_mapping.csv + SQLite submissions on client_name,
+           then runs health and renewal scoring to produce the final DataFrame.
 """
 
 from datetime import date, datetime

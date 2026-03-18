@@ -1,45 +1,13 @@
 """
-src/growth_calc.py — Revenue Calculation Functions
-===================================================
+Revenue calculations for growth opportunities.
 
-REVENUE ASSUMPTIONS:
-  Weekly Revenue  = Headcount × Hours per week × Hourly Rate
-  Annual Revenue  = Weekly Revenue × 52 weeks
-  In-Year Revenue = Revenue expected within the current calendar year
-  Forecast Revenue = Date-aware in-year estimate using the expected close date
+  Weekly   = Headcount × Hours/week × Rate
+  Annual   = Weekly × 52
+  In-Year  = Annual × probability × (weeks remaining in year / 52)
+  Forecast = Date-aware in-year — uses expected_close_date as the revenue start point
+             so a deal closing in October contributes less than one closing in January.
 
-IN-YEAR LOGIC:
-  The in-year estimate answers: "How much of this deal's value will we
-  actually capture before Dec 31 of this year?"
-
-  Closed deal:
-    The contract is confirmed. Revenue flows from today until year-end.
-    Formula: Annual Revenue × (weeks remaining in year / 52)
-
-  Open deal:
-    Not yet confirmed. We weight by negotiation probability.
-    Formula: Annual Revenue × (negotiation_progress / 100)
-                            × (weeks remaining in year / 52)
-    A deal at 75% progress with 26 weeks left would contribute:
-      annual × 0.75 × 0.50 = 37.5% of annual revenue as in-year estimate.
-
-  If rate is 0 (not yet agreed), all revenue fields return 0.
-  This is by design — revenue cannot be calculated without a rate.
-
-FORECAST LOGIC (date-aware):
-  Uses the expected_close_date field to produce a more precise estimate.
-
-  Closed deal:
-    Revenue flows from max(expected_close_date, today) to Dec 31.
-    Formula: Annual × (days_from_start_to_Dec31 / 365)
-
-  Open deal:
-    Revenue only starts after the expected close date, weighted by probability.
-    Formula: Annual × (prob/100) × max(0, days_from_close_to_Dec31 / 365)
-    If no expected_close_date is set → forecast_revenue = 0.
-
-  This is more accurate than in_year_revenue for deals with known timelines
-  because it accounts for when (not just whether) the deal will close.
+Revenue is 0 when no rate is set.
 """
 
 from calendar import monthrange

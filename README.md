@@ -245,6 +245,14 @@ Higher score = lower risk (safer renewal).
 
 ---
 
+## About
+
+Built by **[Jose Guillermo Picon Hernandez](https://www.linkedin.com/in/joseguillermop)** — Project Manager, Data Analyst, and CSM with hands-on experience managing BPO and staffing accounts.
+
+This tool was built to solve a real problem I ran into: getting a consistent, data-driven view of account health and renewal risk across a CSM team — without relying on manual spreadsheets or expensive CRM add-ons. Everything here comes from actual CSM workflows: the scoring dimensions, the renewal signals, the growth pipeline, and the way data flows from admin setup to CSM input to dashboard.
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -1,20 +1,8 @@
 """
-src/auth.py — Authentication & User Management
-================================================
-Manages user accounts, login verification, and password hashing.
+User accounts, login verification, and password hashing.
 
-Uses the same SQLite database as submissions (data/submissions.db)
-but in a separate 'users' table.
-
-DEFAULT CREDENTIALS (created automatically on first run):
-  username: admin   password: Admin123!
-
-IMPORTANT: Change the default admin password after first login.
-
-PASSWORD SECURITY:
-  Passwords are hashed with SHA-256 + a static salt.
-  Good enough for an internal team tool — upgrade to bcrypt
-  if the app is ever exposed to the public internet.
+Passwords are SHA-256 hashed with a static salt.
+Default credentials on first run: admin / Admin123! — change on first login.
 """
 
 import hashlib
@@ -27,8 +15,6 @@ import pandas as pd
 
 DB_PATH = Path(__file__).parent.parent / "data" / "submissions.db"
 
-# Static salt — adds basic protection against rainbow-table attacks.
-# Change this value before deploying to production.
 _SALT = "csm_tooling_v1_salt"
 
 
@@ -70,7 +56,6 @@ def init_users_table() -> None:
         """)
         conn.commit()
 
-        # Seed the default admin if the table is empty
         count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         if count == 0:
             conn.execute(

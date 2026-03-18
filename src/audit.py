@@ -1,18 +1,8 @@
 """
-src/audit.py — Audit Logging & Rate Limiting
-=============================================
-Records user actions to the audit_log table.
-Provides session-level rate limiting to prevent abuse.
+Audit logging and session-level rate limiting.
 
-RATE LIMIT:
-  Max 20 sensitive actions per 60-second window per browser session.
-  Sensitive actions: form_submit, refresh_data, pdf_export, admin_upload,
-                     admin_create_user, admin_delete_user.
-  Page navigation and read-only views do not count against the limit.
-
-AUDIT LOG:
-  Every sensitive action is written to audit_log in SQLite.
-  Admins can view the log in the Admin panel.
+Logs every sensitive action (form submits, uploads, user changes) to SQLite.
+Rate limit: max 20 actions per 60-second window per session.
 """
 
 import sqlite3
@@ -106,16 +96,13 @@ def check_rate_limit() -> bool:
     now    = datetime.now()
     cutoff = now - timedelta(seconds=_RATE_LIMIT_WINDOW)
 
-    # Initialise timestamp list if first sensitive action this session
     if "rl_ts" not in st.session_state:
         st.session_state["rl_ts"] = []
 
-    # Prune expired timestamps outside the rolling window
     st.session_state["rl_ts"] = [t for t in st.session_state["rl_ts"] if t > cutoff]
 
     if len(st.session_state["rl_ts"]) >= _RATE_LIMIT_MAX:
-        return False   # blocked
+        return False
 
-    # Record this action and allow it
     st.session_state["rl_ts"].append(now)
     return True

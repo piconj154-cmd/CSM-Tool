@@ -1,25 +1,8 @@
 """
-src/database.py — SQLite Persistence Layer
-============================================
-Stores and retrieves CSM form submissions.
+SQLite persistence for CSM form submissions.
 
-WHY SQLITE:
-  - Zero configuration — no server required, no credentials, no setup.
-  - The database is a single file: data/submissions.db
-  - Safe for small-team use (5–20 CSMs submitting sequentially).
-  - For larger teams, swap the connection string for PostgreSQL.
-
-DATA MODEL:
-  Each form submission is one row in the 'submissions' table.
-  Full history is preserved — the dashboard always reads the LATEST
-  submission per client (not all history), using a MAX(id) GROUP BY query.
-
-WORKFLOW:
-  1. CSM selects their client in the CSM Input form.
-  2. App calls get_latest_for_client() to pre-populate form with last values.
-  3. CSM edits fields and clicks Submit.
-  4. App calls save_submission() to insert a new row.
-  5. Dashboard calls get_latest_submissions() to merge with admin mapping.
+One row per client — always reflects the latest CSM input.
+History is preserved; the dashboard reads the most recent submission per client.
 """
 
 import sqlite3
@@ -53,20 +36,7 @@ SUBMISSION_COLUMNS = [
 
 
 def _connect() -> sqlite3.Connection:
-    """
-    Open a SQLite connection with two important settings:
-
-    timeout=10  — if another connection holds the write lock, SQLite waits up
-                  to 10 seconds and retries before raising OperationalError.
-                  Without this, rapid Streamlit reruns hit "database is locked"
-                  immediately because the previous render's connection may not
-                  have been released yet.
-
-    WAL mode    — Write-Ahead Logging lets readers and writers work at the same
-                  time. In the default journal mode (DELETE), any write locks
-                  out all reads. WAL only blocks concurrent writers, making it
-                  far more resilient to Streamlit's aggressive rerun behaviour.
-    """
+    """WAL mode + timeout to handle Streamlit's concurrent reruns gracefully."""
     conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.execute("PRAGMA journal_mode=WAL")
     return conn
